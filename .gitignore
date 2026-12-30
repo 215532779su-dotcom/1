@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.pnpm-store/
+*.log
+.test-artifacts/
+*.tsbuildinfo
+/design-reference/
+/*.jpg
+/*.jpeg
+/*.zip
+/public/photos/mengyuan-01.jpg

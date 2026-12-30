@@ -1,0 +1,168 @@
+.app-shell { min-height: 100svh; }
+.invite-copy h1 { font-size: clamp(24px, 2.5vw, 32px); font-weight: 200; }
+@media (max-width: 700px) {
+  .invite-copy h1 { font-size: 24px; }
+}
+.site-header { pointer-events: none; padding-top: 17px; min-height: 52px; }
+.header-actions { pointer-events: auto; }
+.music-note {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  padding: 5px;
+  color: #ffe4a6;
+  cursor: pointer;
+}
+.music-note svg { width: 25px; height: 25px; filter: drop-shadow(0 1px 2px #102d50); transform: rotate(-8deg); }
+.music-note[aria-pressed="false"] { opacity: .55; }
+.scene-skip {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  color: #d3e3ef;
+  border: 0;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wish-wall { position: fixed; inset: 0; overflow: hidden; }
+.wish-popups { position: absolute; inset: 0; pointer-events: none; }
+.wish-popup {
+  position: absolute;
+  left: var(--wide-x);
+  top: var(--wide-y);
+  width: max-content;
+  max-width: min(280px, 42vw);
+  padding: 11px 16px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border: 0;
+  border-radius: 12px;
+  color: #403a47;
+  background: linear-gradient(145deg, #eee4d9, #e5b9cb);
+  box-shadow: 0 5px 15px #102b4838;
+  transform-origin: center;
+  animation: wish-appear 2.2s var(--delay) ease both;
+}
+.wish-popup:nth-child(4n + 2) { background: linear-gradient(145deg, #eee5ce, #e2c88e); }
+.wish-popup:nth-child(4n + 3) { background: linear-gradient(145deg, #e5e6ef, #c3b4dc); }
+.wish-popup:nth-child(4n + 4) { background: linear-gradient(145deg, #dce9ed, #aec8d7); }
+.wish-popup small { font: 10px var(--mono); letter-spacing: .05em; color: #63586a; }
+.wish-popup span { font-size: clamp(13px, 1.3vw, 17px); font-weight: 300; line-height: 1.45; }
+@keyframes wish-appear {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.12); }
+  75% { opacity: 1; transform: translate(-50%, -50%) scale(1.025); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.wall-next { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+.wall-next span {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: #fff0c9;
+  text-shadow: 0 1px 4px #18395f;
+}
+.stage-gallery { padding-block: 12px 25px; }
+.gallery-scene { width: min(1000px, 100%); }
+.gallery-field { height: clamp(360px, 49vh, 510px); }
+.gallery-field .photo-position { width: clamp(105px, 16vw, 172px); }
+.gallery-field.spread .photo-position {
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  transition: left 2.2s ease, top 2.2s ease, transform 2.2s ease, width 2.2s ease;
+}
+.gallery-field .photo-card {
+  display: block;
+  min-height: 0;
+  padding: 7px 7px 12px;
+  border: 0;
+  border-radius: 2px;
+  background: #f1eadd;
+  box-shadow: 1px 5px 12px #102b4c75;
+  transform: none;
+}
+.gallery-field .photo-card::before, .gallery-field .photo-card::after { display: none; }
+.gallery-field .photo-card:hover, .gallery-field .photo-card:focus-visible { transform: translateY(-5px); }
+.gallery-field .photo-position:hover, .gallery-field .photo-position:focus-within { z-index: 4; }
+.gallery-field .photo-thumb { display: block; width: 100%; height: auto; aspect-ratio: 1 / .87; overflow: hidden; border-radius: 0; }
+.gallery-field .photo-thumb img, .gallery-field .photo-thumb .memory-art { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; display: block; }
+.gallery-field .photo-info { display: block !important; text-align: center; margin-top: 7px !important; }
+.gallery-field .photo-info small { display: none; }
+.gallery-field .photo-info span { font-size: 11px; color: #524a43; }
+.gallery-field.heart .photo-position { width: clamp(65px, 10vw, 105px); }
+.gallery-field.heart .photo-card { padding: 4px 4px 7px; }
+.gallery-field.heart .photo-info { margin-top: 4px !important; }
+.heart-outline { opacity: 0; }
+.heart .heart-outline { opacity: .55; }
+@media (max-width: 700px) {
+  .wish-popup {
+    left: calc(25% + var(--col) * 50%);
+    top: calc(14% + var(--row) * 16%);
+    max-width: 44%;
+    width: 44%;
+    padding: 8px 10px;
+    border-radius: 9px;
+    gap: 3px;
+  }
+  .wish-popup small { font-size: 8px; }
+  .wish-popup span { font-size: 12px; }
+  .gallery-field.spread { height: clamp(420px, 115vw, 540px); }
+  .gallery-field.spread .photo-position { left: var(--mx); top: var(--my); width: clamp(76px, 26vw, 135px); }
+  .gallery-field .photo-card { padding: 5px 5px 8px; }
+  .gallery-field .photo-info span { font-size: 9px; }
+  .gallery-field.heart .photo-position { width: clamp(43px, 14vw, 76px); }
+  .gallery-field.heart .photo-card { padding: 3px 3px 5px; }
+  .gallery-field.heart .photo-info span { font-size: 8px; }
+}
+
+/* The painted canopy stays still. Only three narrow fringes catch the breeze. */
+.painted-orchard { filter: none; }
+.orchard-eyebrow { font-size: clamp(16px, 2vw, 23px); letter-spacing: .2em; color: #f9e7bd; }
+.leaf-edge-breeze {
+  pointer-events: none;
+  animation: edge-breeze 5.2s ease-in-out infinite alternate;
+}
+@keyframes edge-breeze {
+  from { transform: translate(0, 0); }
+  to { transform: translate(.7px, -.35px); }
+}
+.painted-fruit {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: painted-fall 2.4s 2.2s cubic-bezier(.48,0,.9,1) both;
+  pointer-events: none;
+}
+.painted-orchard.orchard-ready .painted-fruit {
+  animation: none;
+  transform: translate(10px, 183px) rotate(10deg);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.fruit-speed-lines { opacity: 0; animation: speed-lines 2.4s 2.2s linear both; }
+.orchard-ready .fruit-speed-lines { display: none; }
+@keyframes painted-fall {
+  0% { transform: translate(0, 0) rotate(0); }
+  45% { transform: translate(3px, 37px) rotate(4deg); }
+  100% { transform: translate(10px, 183px) rotate(10deg); }
+}
+@keyframes speed-lines {
+  0%, 8% { opacity: 0; }
+  25%, 75% { opacity: .9; }
+  95%, 100% { opacity: 0; }
+}
+.painted-spark { opacity: 0; animation: painted-splash 1.4s 4.6s ease-out both; }
+.orchard-ready .painted-spark { animation: none; opacity: 0; }
+@keyframes painted-splash {
+  0% { opacity: 0; transform: translate(0,0) scale(.4); }
+  18% { opacity: 1; }
+  70% { opacity: .85; transform: translate(var(--dx),var(--dy)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.15), 3px) scale(.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf-edge-breeze { animation: none; }
+}
