@@ -38,7 +38,7 @@ export function ChalkSky({ paused }: { paused: boolean }) {
     const twinkles: {x: number; y: number; r: number; phase: number}[] = []
     const resize = () => {
       w = innerWidth; h = innerHeight
-      const dpr = Math.min(devicePixelRatio || 1, 1.5)
+      const dpr = Math.min(devicePixelRatio || 1, 1.25)
       el.width = layer.width = Math.round(w * dpr); el.height = layer.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ink.setTransform(dpr, 0, 0, dpr, 0, 0)
       const rand = seeded(8751)
@@ -75,7 +75,7 @@ export function ChalkSky({ paused }: { paused: boolean }) {
     }
     const draw = (now: number) => {
       if (!last) last = now
-      if (now - last < 32 && elapsed > 0) {
+      if (now - last < 66 && elapsed > 0) {
         frame = requestAnimationFrame(draw)
         return
       }
@@ -100,10 +100,14 @@ export function ChalkSky({ paused }: { paused: boolean }) {
         ctx.beginPath(); ctx.arc(x, y, 2.3, 0, Math.PI * 2); ctx.fill()
       }
       ctx.globalAlpha = 1
-      frame = requestAnimationFrame(draw)
+      if (!paused && !reduce) frame = requestAnimationFrame(draw)
     }
-    resize(); addEventListener('resize', resize); frame = requestAnimationFrame(draw)
-    return () => { cancelAnimationFrame(frame); removeEventListener('resize', resize) }
+    const onResize = () => {
+      cancelAnimationFrame(frame)
+      resize(); frame = requestAnimationFrame(draw)
+    }
+    resize(); addEventListener('resize', onResize); frame = requestAnimationFrame(draw)
+    return () => { cancelAnimationFrame(frame); removeEventListener('resize', onResize) }
   }, [paused])
   return <div className="space-bg chalk-sky" aria-hidden="true"><canvas ref={canvas}/></div>
 }

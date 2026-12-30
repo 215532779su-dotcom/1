@@ -3,7 +3,7 @@
 .cake-art { filter: url(#pencil-texture) drop-shadow(0 10px 12px #10294c66); }
 .orchard-art { filter: url(#pencil-texture); }
 .space-bg.chalk-sky {
-  background: #244b79 url("/sky-paper.png") center / cover no-repeat;
+  background: #244b79 url("/sky-paper.webp") center / cover no-repeat;
 }
 .chalk-sky::after { display: none; }
 .site-header { justify-content: flex-end; min-height: 66px; }

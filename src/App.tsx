@@ -8,6 +8,8 @@ import { LetterScene } from './components/LetterScene'
 import { useBirthdayAudio } from './hooks/useBirthdayAudio'
 import { useMicrophone } from './hooks/useMicrophone'
 import { blessings } from './data/content'
+import { photos } from './data/content'
+import { assetUrl } from './assetUrl'
 
 type Scene = 'invite' | 'countdown' | 'title' | 'cake' | 'barrage' | 'gallery' | 'letter'
 const durations: Partial<Record<Scene, number>> = { countdown: 22000, title: 5200, barrage: 4300 }
@@ -31,10 +33,17 @@ function useStageClock(scene: Scene, paused: boolean, advance: (s: Scene) => voi
     const duration = durations[scene]
     if (!duration || paused) return
     let previous = performance.now()
+    let displayed = -1
     const id = setInterval(() => {
       const now = performance.now()
       clock.current = Math.min(duration, clock.current + Math.min(now - previous, 250))
-      previous = now; setElapsed(clock.current)
+      previous = now
+      const marker = scene === 'countdown' ? Math.floor(clock.current / 2200)
+        : scene === 'barrage' ? Number(clock.current >= 4000) : 0
+      if (marker !== displayed) {
+        displayed = marker
+        setElapsed(clock.current)
+      }
       if (clock.current >= duration) {
         clearInterval(id)
         if (next[scene]) advance(next[scene]!)
@@ -79,6 +88,27 @@ export default function App() {
   const elapsed = useStageClock(scene, paused, advance, reduced)
   const onBlow = useCallback(() => setScene('barrage'), [])
   const onFinish = useCallback(() => setFinished(true), [])
+  const started = scene !== 'invite'
+  useEffect(() => {
+    if (!started) return
+    let cancelled = false
+    const images: HTMLImageElement[] = []
+    const paths = ['/art/cream-cake-clean.webp', ...photos.map(p => p.src),
+      '/art/open-envelope.webp', '/art/lily-bouquet.webp', '/art/star-tree.webp', '/art/painted-apple.webp']
+    const load = (index: number) => {
+      if (cancelled || index >= paths.length) return
+      const image = new Image()
+      image.fetchPriority = 'low'
+      image.onload = image.onerror = () => load(index + 1)
+      images.push(image)
+      image.src = assetUrl(paths[index])
+    }
+    const timer = window.setTimeout(() => load(0), 700)
+    return () => {
+      cancelled = true; clearTimeout(timer)
+      images.forEach(image => { image.onload = image.onerror = null })
+    }
+  }, [started])
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
     const change = () => setReduced(query.matches)

@@ -31,7 +31,7 @@ export function useMicrophone(onBlow: () => void) {
       ctx.createMediaStreamSource(media).connect(analyser)
       const wave = new Float32Array(analyser.fftSize), spectrum = new Uint8Array(analyser.frequencyBinCount)
       const startTime = performance.now()
-      let baseline = 0, hold = 0, previous = startTime
+      let baseline = 0, hold = 0, previous = startTime, lastPaint = 0
       setStatus('listening')
       const tick = (now: number) => {
         const dt = Math.min(now - previous, 60); previous = now
@@ -46,7 +46,10 @@ export function useMicrophone(onBlow: () => void) {
           hold = isAir ? hold + dt : Math.max(0, hold - dt * 1.7)
           if (hold > 650) { stop(); callback.current(); return }
         }
-        setLevel(Math.min(1, hold / 650))
+        if (now - lastPaint > 100) {
+          lastPaint = now
+          setLevel(Math.round(Math.min(1, hold / 650) * 10) / 10)
+        }
         frame.current = requestAnimationFrame(tick)
       }
       frame.current = requestAnimationFrame(tick)

@@ -56,10 +56,10 @@ export function MemoryGallery({ onEnvelope }: { onEnvelope: () => void }) {
         <button className={mode === 'spread' ? 'pill active' : 'pill'} onClick={() => { setArranged(true); setMode('spread') }} aria-pressed={mode === 'spread'}>散开照片</button>
         <button className={mode === 'heart' ? 'pill active' : 'pill'} onClick={() => { setArranged(true); setMode('heart') }} aria-pressed={mode === 'heart'}>汇聚成心</button>
         <button className="pill" onClick={() => camera.status === 'active' || camera.status === 'starting' ? camera.stop() : void camera.start()}>
-          {camera.status === 'active' || camera.status === 'starting' ? '关闭摄像头' : '开启手势识别'}
+          {camera.status === 'starting' ? '取消手势加载' : camera.status === 'active' ? '关闭摄像头' : '开启手势识别'}
         </button>
       </div>
-      <p className="privacy">摄像头仅在本地识别手势，不保存、不上传视频。{camera.error}</p>
+      <p className="privacy" role="status">{camera.status === 'starting' ? '正在加载手势识别，请稍候……' : '摄像头仅在本地识别手势，不保存、不上传视频。'}{camera.error}</p>
       <video ref={camera.video} autoPlay playsInline muted className={camera.status === 'active' ? 'camera-preview' : 'camera-hidden'} />
       {mode === 'heart' && <button className="primary" onClick={() => { camera.stop(); onEnvelope() }}>打开生日信封 <span aria-hidden="true">→</span></button>}
     </div>
